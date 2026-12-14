@@ -1,0 +1,49 @@
+/*
+ * ELF 1 (i.MX6ULL, Linux 4.1.15) 智能车载外设设备树增量片段
+ *
+ * 引脚规划（采用 ELF 1 主控板 P8 Camera 排针引脚，因本项目使用 USB 摄像头，
+ * 禁用板载 CSI 接口后将 P8 引脚无冲突复用为标准 GPIO，便于杜邦线直接插接）：
+ *   - HC-SR04 超声波 Trig : CSI_DATA00 -> GPIO4_IO21 (输出，15us 高电平触发)
+ *   - HC-SR04 超声波 Echo : CSI_DATA01 -> GPIO4_IO22 (输入，双边沿中断测回波脉宽)
+ *   - HC-SR501 人体红外 PIR: CSI_DATA02 -> GPIO4_IO23 (输入，双边沿中断 + fasync/SIGIO)
+ */
+
+&csi {
+    status = "disabled";
+};
+
+&iomuxc {
+    imx6ul-evk {
+        pinctrl_smartcar_hcsr04: hcsr04grp {
+            fsl,pins = <
+                MX6UL_PAD_CSI_DATA00__GPIO4_IO21  0x10B0  /* Trig 输出 */
+                MX6UL_PAD_CSI_DATA01__GPIO4_IO22  0x1B0B0 /* Echo 输入 */
+            >;
+        };
+
+        pinctrl_smartcar_pir: pirgrp {
+            fsl,pins = <
+                MX6UL_PAD_CSI_DATA02__GPIO4_IO23  0x1B0B0 /* PIR 人体红外输入 */
+            >;
+        };
+    };
+};
+
+/ {
+    smartcar_hcsr04 {
+        compatible = "elf1,smartcar-hcsr04";
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_smartcar_hcsr04>;
+        trig-gpios = <&gpio4 21 GPIO_ACTIVE_HIGH>;
+        echo-gpios = <&gpio4 22 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+    };
+
+    smartcar_pir {
+        compatible = "elf1,smartcar-pir";
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_smartcar_pir>;
+        pir-gpios = <&gpio4 23 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+    };
+};

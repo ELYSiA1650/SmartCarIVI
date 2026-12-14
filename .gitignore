@@ -1,0 +1,35 @@
+# Build outputs
+build/
+/Makefile
+modules/**/Makefile
+Makefile.Debug
+Makefile.Release
+*.o
+*.moc
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*.pro.user*
+SmartCarIVI
+*_standalone
+
+# Kernel module build artifacts
+*.ko
+*.mod.c
+*.mod.o
+*.cmd
+*.order
+*.symvers
+.tmp_versions/
+*.dtb
+zImage
+
+# Media / logs / OS
+*.mp3
+*.mp4
+*.avi
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
